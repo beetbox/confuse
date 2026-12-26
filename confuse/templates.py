@@ -152,7 +152,9 @@ class Integer(Template[int]):
 
     def convert(self, value: int | float, view: ConfigView) -> int:
         """Check that the value is an integer. Floats are rounded."""
-        if isinstance(value, int):
+        if isinstance(value, bool):
+            self.fail("must be a number, not bool", view, True)
+        elif isinstance(value, int):
             return value
         elif isinstance(value, float):
             return int(value)
@@ -168,7 +170,9 @@ class Number(Template[Numeric]):
 
     def convert(self, value: Numeric, view: ConfigView) -> Numeric:
         """Check that the value is an int or a float."""
-        if isinstance(value, (int, float)):
+        if isinstance(value, bool):
+            self.fail("must be numeric, not bool", view, True)
+        elif isinstance(value, (int, float)):
             return value
         else:
             self.fail(f"must be numeric, not {type(value).__name__}", view, True)
@@ -880,6 +884,8 @@ def as_template(value: Any) -> Template[Any]:
         return MappingTemplate(value)
     elif value is int:
         return Integer()
+    elif isinstance(value, bool):
+        return TypeTemplate(bool, value)
     elif isinstance(value, int):
         return Integer(value)
     elif isinstance(value, type) and issubclass(value, str):
