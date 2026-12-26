@@ -501,7 +501,7 @@ class StrSeq(BytesToStrMixin, Template[list[str]]):
                 values: Iterable[object] = value.split()
             else:
                 values = [value]
-        elif isinstance(value, Iterable):
+        elif isinstance(value, Iterable) and not isinstance(value, Mapping):
             values = value
         else:
             self.fail("must be a whitespace-separated string or a list", view, True)
