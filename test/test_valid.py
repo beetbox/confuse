@@ -336,6 +336,13 @@ class StrSeqTest(unittest.TestCase):
         with pytest.raises(confuse.ConfigTypeError):
             config["foo"].get(confuse.StrSeq())
 
+    def test_mapping_is_not_a_string_sequence(self):
+        for mapping in ({"bar": "baz"}, {}):
+            with self.subTest(mapping=mapping):
+                config = _root({"foo": mapping})
+                with pytest.raises(confuse.ConfigTypeError):
+                    config["foo"].as_str_seq()
+
 
 class FilenameTest(unittest.TestCase):
     def test_default_value(self):
